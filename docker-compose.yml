@@ -1,6 +1,6 @@
 # Moodle de CONAF — estado final, sobre PostgreSQL 17 compartido.
 #
-# La base de datos NO está aquí: es el PostgreSQL 17 de 172.31.2.40, compartido
+# La base de datos NO está aquí: es el PostgreSQL 17 de 172.31.2.44, compartido
 # entre las apps de CONAF y administrado aparte. Este compose solo se conecta.
 #
 # Para la fase de conversión (cargar el volcado MariaDB), este archivo se combina

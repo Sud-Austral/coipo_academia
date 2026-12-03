@@ -142,7 +142,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file .env.d
 ## `.env` / `.env.example`
 
 ```
-DATABASE_HOST=172.31.2.40
+DATABASE_HOST=172.31.2.44
 DATABASE_PORT=5432
 DATABASE_USER=
 DATABASE_PASSWORD=

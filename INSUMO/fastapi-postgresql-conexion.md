@@ -1,6 +1,6 @@
 # Conexión FastAPI → PostgreSQL 17
 
-**Servidor:** 172.31.2.40:5432  
+**Servidor:** 172.31.2.44:5432  
 **Base de datos:** PostgreSQL 17  
 **Esquema:** public
 
@@ -9,7 +9,7 @@
 ## Parámetros de conexión
 
 ```
-Host: 172.31.2.40
+Host: 172.31.2.44
 Puerto: 5432
 Usuario: <tu_usuario>
 Contraseña: <tu_contraseña>
@@ -36,7 +36,7 @@ pip install fastapi uvicorn asyncpg sqlalchemy
 
 ```ini
 # .env
-DATABASE_HOST=172.31.2.40
+DATABASE_HOST=172.31.2.44
 DATABASE_PORT=5432
 DATABASE_USER=<usuario>
 DATABASE_PASSWORD=<contraseña>
@@ -188,7 +188,7 @@ async def tablas(db: AsyncSession = Depends(get_db)):
 import psycopg2
 
 conn = psycopg2.connect(
-    host="172.31.2.40",
+    host="172.31.2.44",
     port=5432,
     database="<tu_base>",
     user="<tu_usuario>",
@@ -244,7 +244,7 @@ docker build -t conaf-api:latest .
 docker run -d \
   --name conaf-api \
   -p 8000:8000 \
-  -e DATABASE_HOST=172.31.2.40 \
+  -e DATABASE_HOST=172.31.2.44 \
   -e DATABASE_PORT=5432 \
   -e DATABASE_USER=<usuario> \
   -e DATABASE_PASSWORD=<contraseña> \
@@ -269,7 +269,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_HOST: 172.31.2.40
+      DATABASE_HOST: 172.31.2.44
       DATABASE_PORT: 5432
       DATABASE_USER: ${DATABASE_USER}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
@@ -320,8 +320,8 @@ could not connect to server: Connection refused
 
 ```bash
 # Desde tu estación
-ping 172.31.2.40
-telnet 172.31.2.40 5432
+ping 172.31.2.44
+telnet 172.31.2.44 5432
 
 # Desde el servidor PostgreSQL
 sudo ss -tlnp | grep 5432

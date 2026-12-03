@@ -1,5 +1,5 @@
--- Base de la instancia v2 de la Academia — PostgreSQL 17, servidor 172.31.2.40.
--- Ejecutar en vm1 (172.31.2.40):  sudo -u postgres psql -f setup_bd_v2.sql
+-- Base de la instancia v2 de la Academia — PostgreSQL 17, servidor 172.31.2.44.
+-- Ejecutar en vm1 (172.31.2.44):  sudo -u postgres psql -f setup_bd_v2.sql
 --
 -- La Academia NACE VACÍA. El 31-08-2026 se decidió que no es un clon de
 -- producción sino una instalación limpia de Moodle 5.2.1: sin los 37 cursos y
@@ -24,7 +24,7 @@
 --   sabe cuántos datos hay adentro.
 --
 --   docker/apache-moodle.conf documenta que el 31-07-2026 el administrador de
---   172.31.2.40 lo amplió de 20 a 60, y ahí está también el reparto vigente
+--   172.31.2.44 lo amplió de 20 a 60, y ahí está también el reparto vigente
 --   entre las dos instancias: 50 (campus del 8115) + 6 (esta) + 2 crones + 2 de
 --   margen = 60. El 31-08-2026 se decidió que 60 SE QUEDA: no se pide otra
 --   ampliación al administrador y no se crea un rol de PostgreSQL nuevo para la
@@ -162,7 +162,7 @@ REVOKE CONNECT ON DATABASE academia_v2 FROM PUBLIC;
 -- son la referencia de nada acá. Un sitio recién instalado tiene números propios,
 -- chicos y exactos:
 --
---   psql -h 172.31.2.40 -U academia -d academia_v2 -c \
+--   psql -h 172.31.2.44 -U academia -d academia_v2 -c \
 --     "SELECT (SELECT count(*) FROM information_schema.tables
 --                WHERE table_schema='public')              AS tablas,
 --             (SELECT count(*) FROM mdl_user)              AS usuarios,

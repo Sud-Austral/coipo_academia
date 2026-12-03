@@ -34,7 +34,7 @@ No es una app nueva: es la **migración de la instancia Moodle de https://cursos
 ## Infraestructura CONAF destino (de INSUMO/)
 
 - Servidor de apps **172.31.2.41** (Docker, carpeta `/opt/apps/<repo>/`) + **PostgreSQL 17
-  compartido en 172.31.2.40** (fuera de Docker).
+  compartido en 172.31.2.44** (fuera de Docker).
 - Deploy: push a `main` → workflow reusable `Sud-Austral/infra-docker-base`.
 - Nginx del servidor como reverse proxy; solo el servicio `app` publica puerto (`APP_PORT`).
 - **OJO**: servidor aún sirve HTTP plano (sin cert `*.conaf.cl`) según Guía 8.

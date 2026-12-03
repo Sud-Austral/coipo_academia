@@ -263,7 +263,7 @@ sleep 15
 # Verificación imprescindible: el contenedor debe traer las variables de MariaDB.
 $DCM exec app env | grep -E '^(MOODLE_DBTYPE|DATABASE_HOST|DATABASE_NAME|DATABASE_USER)='
 # Esperado: mariadb / mariadb-tmp / bitnami_moodle / root
-# Si dice pgsql y 172.31.2.40, NO CONTINUAR: ver la nota sobre --env-file arriba.
+# Si dice pgsql y 172.31.2.44, NO CONTINUAR: ver la nota sobre --env-file arriba.
 
 # Confirmación definitiva: esta versión se lee de la base, no de un archivo.
 $DCM exec -u www-data app php admin/cli/cfg.php --name=release
@@ -348,11 +348,11 @@ distintas.
 
 ## F4 — Migrar a PostgreSQL 17
 
-### 1. Crear el rol y la base (en 172.31.2.40)
+### 1. Crear el rol y la base (en 172.31.2.44)
 
 ```bash
-scp db/setup_bd.sql usuario@172.31.2.40:/tmp/
-ssh usuario@172.31.2.40
+scp db/setup_bd.sql usuario@172.31.2.44:/tmp/
+ssh usuario@172.31.2.44
 openssl rand -hex 32                     # la clave real
 nano /tmp/setup_bd.sql                   # reemplazar el marcador
 sudo -u postgres psql -f /tmp/setup_bd.sql
@@ -373,7 +373,7 @@ PGPW=$(grep '^DATABASE_PASSWORD=' /opt/apps/coipo_moodle/.env | cut -d= -f2-)
 $DCM exec -u www-data app php -d memory_limit=-1 -d max_execution_time=0 \
   admin/tool/dbtransfer/cli/migrate.php \
     --dbtype=pgsql --dblibrary=native \
-    --dbhost=172.31.2.40 --dbport=5432 \
+    --dbhost=172.31.2.44 --dbport=5432 \
     --dbname=academia_prod --dbuser=academia --dbpass="$PGPW" \
     --prefix=mdl_ --dbsocket=
 ```
@@ -390,9 +390,9 @@ truncar, horas. **No se puede reanudar**: si falla a mitad hay que vaciar la bas
 ### 3. Verificar la transferencia
 
 ```bash
-psql -h 172.31.2.40 -U academia -d academia_prod -c \
+psql -h 172.31.2.44 -U academia -d academia_prod -c \
   "SELECT COUNT(*) AS tablas FROM information_schema.tables WHERE table_schema='public';"
-psql -h 172.31.2.40 -U academia -d academia_prod -c \
+psql -h 172.31.2.44 -U academia -d academia_prod -c \
   "SELECT (SELECT COUNT(*) FROM mdl_user WHERE deleted=0) AS usuarios,
           (SELECT COUNT(*) FROM mdl_course) AS cursos;"
 ```
@@ -517,7 +517,7 @@ enlaces e imágenes apuntarán a un sitio que dejará de existir.
 
 ```bash
 # Respaldo ANTES: esta operación es destructiva e irreversible.
-pg_dump -h 172.31.2.40 -U academia academia_prod | gzip > /opt/migracion/coipo_moodle/antes-replace.sql.gz
+pg_dump -h 172.31.2.44 -U academia academia_prod | gzip > /opt/migracion/coipo_moodle/antes-replace.sql.gz
 
 docker compose --env-file .env exec -u www-data app php admin/cli/maintenance.php --enable
 docker compose --env-file .env exec -u www-data app php admin/tool/replace/cli/replace.php \
@@ -533,7 +533,7 @@ PostgreSQL — no antes.
 Verificar que no quedó ninguno:
 
 ```bash
-psql -h 172.31.2.40 -U academia -d academia_prod -c \
+psql -h 172.31.2.44 -U academia -d academia_prod -c \
   "SELECT COUNT(*) FROM mdl_page WHERE content LIKE '%campus.conaf.cl%';"
 ```
 
@@ -562,7 +562,7 @@ funcionarios.
 | `$CFG->dataroot is not writable` | La carpeta del host no pertenece al UID 33: `sudo chown -R 33:33 /opt/moodledata/coipo_moodle` |
 | Andaba y se cayó tras correr un comando | Se ejecutó un CLI sin `-u www-data` y dejó archivos con dueño root en `moodledata`. `sudo chown -R 33:33 ...` |
 | Login que no persiste, CSS que no carga, bucle de redirección | `MOODLE_WWWROOT` no coincide con la URL del navegador (incluido el puerto) |
-| `no pg_hba.conf entry for host` | Falta autorizar 172.31.2.41 en el `pg_hba.conf` de 172.31.2.40 |
+| `no pg_hba.conf entry for host` | Falta autorizar 172.31.2.41 en el `pg_hba.conf` de 172.31.2.44 |
 | El login falla con HTTPS | `MOODLE_SSLPROXY` mal puesto: `true` solo cuando Nginx sirva TLS |
 | `Can not find user` al resetear la contraseña | El usuario no tiene `auth='manual'`. Ver F3 |
 | `dbtransfer` aborta al empezar | `check_database_schema.php` no está limpio, o la base destino no está vacía |

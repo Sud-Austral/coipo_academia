@@ -55,7 +55,7 @@ proyecto. Nunca datos ni secretos.
 
 ```
 Dockerfile                      la imagen de la Academia: `php:8.4-apache` y `ARG MOODLE_VERSION=v5.2.1` (el compose y `.env.v2.example` dicen lo mismo; si alguna vez vuelven a divergir, gana el compose)
-docker-compose.yml              estado final: app + cron contra PostgreSQL 17 de 172.31.2.40
+docker-compose.yml              estado final: app + cron contra PostgreSQL 17 de 172.31.2.44
 docker-compose.migracion.yml    superposición temporal: MariaDB desechable para leer el volcado
 .env.example                    lista de referencia de variables (no se copia; el .env real va a mano)
 .env.migracion.example          idem para la fase de conversión
@@ -181,7 +181,7 @@ error** — por eso era imprescindible recuperarlos antes de la fase F4.
 2. **Moodle 4.5.10.** El orden es obligatorio: `dbtransfer` valida el esquema contra el código
    en disco, así que **primero el upgrade, después la migración**.
 3. **moodledata fuera del contenedor**, por bind mount con lectura y escritura.
-4. **Corre en el servidor CONAF 172.31.2.41**, con el PostgreSQL 17 compartido de 172.31.2.40.
+4. **Corre en el servidor CONAF 172.31.2.41**, con el PostgreSQL 17 compartido de 172.31.2.44.
    Rol `academia`, base `academia_prod`, puerto `8115`. **Traer PostgreSQL a la misma máquina
    no está sobre la mesa**: contradice el estándar de infraestructura CONAF y crea otro motor
    que respaldar y parchar.
@@ -207,7 +207,7 @@ Nginx del servidor 172.31.2.41:80 — sin certificado, y así debe quedar
         └──── bind mount ─────────┴──► /opt/moodledata/coipo_moodle  (12 GB, UID 33)
         │
         ▼
-   PostgreSQL 17 compartido — 172.31.2.40 (fuera de Docker)
+   PostgreSQL 17 compartido — 172.31.2.44 (fuera de Docker)
 ```
 
 **Una sola imagen para las dos fases.** `docker/config.php` lee todo de variables de entorno,
@@ -599,7 +599,7 @@ ejecución, en **`academia/README.md`**. Cuatro cosas que conviene saber antes d
 
 5. **El techo de conexiones se queda en 60, y desde ahora se reparte entre dos sitios.**
    `SELECT rolconnlimit FROM pg_roles WHERE rolname='academia'` → **60** desde el 31-07-2026,
-   cuando el administrador de 172.31.2.40 lo subió de 20 (y de paso `max_connections` 100 → 300
+   cuando el administrador de 172.31.2.44 lo subió de 20 (y de paso `max_connections` 100 → 300
    y `work_mem` 64 MB → 16 MB). **El 31-08-2026 se decidió que ahí se queda**: no se pide otra
    ampliación y **no se crea un rol de PostgreSQL nuevo para la Academia**. Esta entrada
    reemplaza a las dos anteriores —la que decía «es 20, no 60» y la que la daba por resuelta—,

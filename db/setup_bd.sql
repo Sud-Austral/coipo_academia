@@ -1,5 +1,5 @@
 -- Rol y base de PostgreSQL 17 para el Moodle de CONAF.
--- Ejecutar en vm1 (172.31.2.40):  sudo -u postgres psql -f setup_bd.sql
+-- Ejecutar en vm1 (172.31.2.44):  sudo -u postgres psql -f setup_bd.sql
 --
 -- ANTES DE EJECUTAR:
 --   1. Generar la contraseña real:  openssl rand -hex 32
